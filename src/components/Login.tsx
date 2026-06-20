@@ -51,8 +51,10 @@ export const Login: React.FC = () => {
           initialValues={{ username: '', password: '' }}
           validationSchema={LoginSchema}
           onSubmit={(values, { setErrors }) => {
+            const inputUsername = values.username.trim();
+            const inputPassword = values.password.trim();
             const isValidUser = ALLOWED_CREDENTIALS.some(
-              (u) => u.username === values.username && u.password === values.password
+              (u) => u.username === inputUsername && u.password === inputPassword
             );
 
             if (isValidUser) {
